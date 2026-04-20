@@ -1,0 +1,133 @@
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #2f2418;
+  background: #efe2cd;
+}
+
+.hero {
+  background: linear-gradient(rgba(68, 45, 26, 0.65), rgba(68, 45, 26, 0.65)), url('../assets/sourdough.svg') center/cover no-repeat;
+  color: #fff8ef;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.navbar-scratch {
+  background-color: #5f3b22;
+  padding: 14px 20px;
+  text-align: center;
+}
+
+.navbar-scratch a {
+  color: #fff8ef;
+  text-decoration: none;
+  margin: 0 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+}
+
+.wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+.card-row {
+  overflow: auto;
+}
+
+.block {
+  background: #fffaf3;
+  border: 2px solid #d6b489;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 24px rgba(74, 50, 28, 0.12);
+}
+
+.intro-banner {
+  text-align: center;
+}
+
+.left-column {
+  width: 58%;
+  float: left;
+}
+
+.right-column {
+  width: 38%;
+  float: right;
+}
+
+.photo {
+  width: 100%;
+  border-radius: 14px;
+  display: block;
+}
+
+.highlight {
+  color: #8a4f1d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.anchor-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: #fff8ef;
+  background-color: #8a4f1d;
+  padding: 12px 18px;
+  text-decoration: none;
+  border-radius: 999px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.video-wrap {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 14px;
+  padding-top: 56.25%;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.tableauPlaceholder {
+  width: 100%;
+  min-height: 760px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.tableau-caption {
+  margin-top: 18px;
+}
+
+.footer-note {
+  text-align: center;
+  padding: 30px 10px 50px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@media (max-width: 850px) {
+  .left-column,
+  .right-column {
+    float: none;
+    width: 100%;
+  }
+
+  .navbar-scratch a {
+    display: inline-block;
+    margin: 8px 10px;
+  }
+
+  .tableauPlaceholder {
+    min-height: 650px;
+  }
+}

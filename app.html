@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sourdough Bake Planner</title>
+  <style>
+    :root {
+      --cream: #f6efe5;
+      --brown: #5f3b22;
+      --accent: #b76b2a;
+      --card: #fffaf4;
+      --line: #dec5a6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #efe1cb, #f8f3ec);
+      color: #2c1e12;
+    }
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .topbar a {
+      text-decoration: none;
+      color: white;
+      background: var(--brown);
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+    .hero {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.08);
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 24px;
+    }
+    .panel {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #caa882;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 18px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .results {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .result-card {
+      background: #fff;
+      border: 1px solid #e5d4bf;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .small {
+      color: #6d533d;
+      font-size: .95rem;
+    }
+    .ingredient-list li { margin-bottom: 8px; }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <h1>Ava's Sourdough Bake Planner</h1>
+      <div>
+        <a href="scratch.html">Scratch Page</a>
+        <a href="index.html">Home</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <p>I created this mini app to help plan a simple sourdough loaf. You can choose how many loaves you want and what time you want to bake, and the page gives ingredient amounts and a suggested timeline.</p>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Plan your loaf</h2>
+        <label for="loaves">Number of loaves</label>
+        <select id="loaves">
+          <option value="1">1 loaf</option>
+          <option value="2">2 loaves</option>
+          <option value="3">3 loaves</option>
+        </select>
+
+        <label for="bakeTime">Bake time</label>
+        <input id="bakeTime" type="datetime-local">
+
+        <label for="hydration">Hydration level</label>
+        <select id="hydration">
+          <option value="70">70%</option>
+          <option value="75" selected>75%</option>
+          <option value="80">80%</option>
+        </select>
+
+        <button id="buildPlan">Build Bake Plan</button>
+        <p class="small">Assumes each loaf uses 500g flour and 20% starter. Timing is a simple home-baker estimate, not a strict rule.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Your ingredients</h2>
+        <ul class="ingredient-list" id="ingredients">
+          <li>Flour: 500g</li>
+          <li>Water: 375g</li>
+          <li>Starter: 100g</li>
+          <li>Salt: 10g</li>
+        </ul>
+        <div class="results" id="timeline">
+          <div class="result-card">Choose a bake time and click the button to see your custom schedule.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function formatDate(date) {
+      return date.toLocaleString([], {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+    }
+
+    document.getElementById('buildPlan').addEventListener('click', function () {
+      const loaves = Number(document.getElementById('loaves').value);
+      const bakeTimeValue = document.getElementById('bakeTime').value;
+      const hydration = Number(document.getElementById('hydration').value);
+
+      if (!bakeTimeValue) {
+        alert('Please choose a bake time first.');
+        return;
+      }
+
+      const bakeTime = new Date(bakeTimeValue);
+      const flour = 500 * loaves;
+      const water = Math.round(flour * (hydration / 100));
+      const starter = 100 * loaves;
+      const salt = 10 * loaves;
+
+      document.getElementById('ingredients').innerHTML = `
+        <li>Flour: ${flour}g</li>
+        <li>Water: ${water}g</li>
+        <li>Starter: ${starter}g</li>
+        <li>Salt: ${salt}g</li>
+      `;
+
+      const preheat = new Date(bakeTime.getTime() - 45 * 60 * 1000);
+      const finalProofStart = new Date(bakeTime.getTime() - 2.5 * 60 * 60 * 1000);
+      const shapeTime = new Date(finalProofStart.getTime() - 20 * 60 * 1000);
+      const bulkEnd = new Date(shapeTime.getTime());
+      const mixTime = new Date(bulkEnd.getTime() - 4.5 * 60 * 60 * 1000);
+      const feedStarter = new Date(mixTime.getTime() - 5 * 60 * 60 * 1000);
+
+      const schedule = [
+        ['Feed starter', formatDate(feedStarter), 'Give your starter time to become active and bubbly.'],
+        ['Mix dough', formatDate(mixTime), 'Combine starter, water, flour, and salt.'],
+        ['Bulk fermentation', `${formatDate(mixTime)} to ${formatDate(bulkEnd)}`, 'Do stretch and folds during the first part of the rise.'],
+        ['Shape dough', formatDate(shapeTime), 'Shape gently and place in bannetons or bowls.'],
+        ['Final proof', `${formatDate(finalProofStart)} to ${formatDate(bakeTime)}`, 'Let the dough relax and rise before scoring.'],
+        ['Preheat oven', formatDate(preheat), 'Heat your oven and Dutch oven thoroughly.'],
+        ['Bake', formatDate(bakeTime), 'Score the dough and bake until deep golden brown.']
+      ];
+
+      document.getElementById('timeline').innerHTML = schedule.map(item => `
+        <div class="result-card">
+          <strong>${item[0]}</strong><br>
+          <span>${item[1]}</span>
+          <p class="small">${item[2]}</p>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

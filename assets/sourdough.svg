@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Sourdough loaf illustration</title>
+  <desc id="desc">A warm illustration of a rustic sourdough loaf on a cutting board.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f7efe3"/>
+      <stop offset="100%" stop-color="#eadcc7"/>
+    </linearGradient>
+    <linearGradient id="bread" x1="0" x2="1">
+      <stop offset="0%" stop-color="#b86b2d"/>
+      <stop offset="100%" stop-color="#8f4f1b"/>
+    </linearGradient>
+    <linearGradient id="crumb" x1="0" x2="1">
+      <stop offset="0%" stop-color="#f6d49a"/>
+      <stop offset="100%" stop-color="#f0c67f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <ellipse cx="450" cy="500" rx="250" ry="35" fill="#c8b59a" opacity="0.4"/>
+  <rect x="180" y="390" width="540" height="90" rx="18" fill="#c59b6d"/>
+  <rect x="200" y="405" width="500" height="60" rx="14" fill="#d7ae7d"/>
+  <g transform="translate(0,10)">
+    <path d="M255 330c0-75 90-140 195-140s195 65 195 140c0 72-85 118-195 118S255 402 255 330z" fill="url(#bread)"/>
+    <path d="M322 315c35-66 112-102 180-102 58 0 112 23 146 63-30-17-70-27-113-27-87 0-163 33-213 66z" fill="#cf8443" opacity="0.45"/>
+    <path d="M344 281c36 7 72 2 104-12-18 31-38 61-66 85-22 19-45 28-73 31 25-34 33-67 35-104z" fill="url(#crumb)"/>
+    <path d="M432 262c32 4 65-1 93-14-15 27-34 53-59 74-19 16-38 25-63 29 20-29 26-58 29-89z" fill="#f7dfb2"/>
+    <path d="M517 273c23 3 47-2 68-12-12 22-27 42-47 58-14 12-29 19-48 23 15-22 22-45 27-69z" fill="#f4d5a1"/>
+    <path d="M563 244c10 8 18 17 25 27" stroke="#f2e2c3" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <text x="450" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="46" fill="#5f3a1c">Sourdough Baking</text>
+  <text x="450" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#7b5b3b">From starter to loaf</text>
+</svg>
